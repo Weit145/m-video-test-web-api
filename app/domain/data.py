@@ -1,0 +1,11 @@
+from dataclasses import dataclass
+
+from app.domain.base import Entity
+
+
+@dataclass(slots=True)
+class Data(Entity):
+    ip: str = ""
+    method: str = ""
+    uri: str = ""
+    status_code: int = 0
