@@ -23,7 +23,7 @@ router = APIRouter(tags=["Data"])
 async def create_data(
     data: Annotated[CreateData, Body(title="The log data")],
     session: Annotated[AsyncSession, Depends(db_helper.get_session)],
-):  
+)->None:  
     try:
         logger.debug(f"Request data: {data}")
         domain_data = map_to_domain(data)

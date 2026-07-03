@@ -5,7 +5,7 @@ from app.domain.err import (
     InternalError
 )
 
-def map_error_to_http_status_code(error: Exception) -> int:
+def map_error_to_http_status_code(error: Exception) -> None:
     if isinstance(error, InvalidDataError):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST)
     elif isinstance(error, InternalError):

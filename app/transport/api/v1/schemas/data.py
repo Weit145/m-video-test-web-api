@@ -67,5 +67,5 @@ class CreateData(Data):
 
 class OutData(Data):
     id: uuid.UUID
-    created_at: datetime.datetime
+    created: datetime.datetime
     log: Log

@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 class Service:
-    def __init__(self):
+    def __init__(self)->None:
         self.repo = repository
 
     async def create_data(

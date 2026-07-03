@@ -13,7 +13,7 @@ setup_logging()
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(_app: FastAPI):
     logger.info("Запуск приложения")
     yield
     logger.info("Остановка приложения")

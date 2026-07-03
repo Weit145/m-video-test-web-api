@@ -17,4 +17,7 @@ class Data(Base):
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
     )
-    __table_args__ = (Index("idx_method_status", "method", "status_code", "created_at"),)
+    __table_args__ = (
+        Index("idx_method_status", "method", "status_code"),
+        Index("idx_data_created_at", "created_at"),
+    )

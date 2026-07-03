@@ -32,9 +32,11 @@ def upgrade() -> None:
         sa.UniqueConstraint("id"),
     )
     op.create_index("idx_method_status", "data", ["method", "status_code"], unique=False)
+    op.create_index("idx_data_created_at", "data", ["created_at"], unique=False)
 
 
 def downgrade() -> None:
     """Downgrade schema."""
+    op.drop_index("idx_data_created_at", table_name="data")
     op.drop_index("idx_method_status", table_name="data")
     op.drop_table("data")

@@ -12,7 +12,7 @@ def map_to_domain(data: CreateData) -> Data:
 def map_to_dto(data: Data) -> OutData:
     return OutData(
         id = data.id,
-        created_at = data.created_at,
+        created = data.created_at,
         log = Log(
             ip=data.ip,
             method=data.method,
